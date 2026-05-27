@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>US Tech — College Admission Test</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;800;900&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0A1F44;
+  --red: #B22234;
+  --red-light: #D42B3A;
+  --blue: #1A47A0;
+  --blue-light: #2E63D4;
+  --white: #FFFFFF;
+  --star: #FFD700;
+  --gray-50: #F7F9FF;
+  --gray-100: #EEF2FF;
+  --gray-400: #94A3B8;
+  --gray-600: #64748B;
+  --gray-800: #1E293B;
+  --success: #10B981;
+  --wrong: #EF4444;
+  --font-h: 'Raleway', sans-serif;
+  --font-b: 'Nunito', sans-serif;
+  --shadow: 0 20px 60px rgba(10,31,68,0.18);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-b);
+  background: #050E1F;
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 2rem 1rem; position: relative; overflow-x: hidden;
+}
+.bg-glow {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 30%, rgba(26,71,160,0.25) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 80% 70%, rgba(178,34,52,0.18) 0%, transparent 55%);
+}
+.card {
+  position: relative; z-index: 2;
+  background: rgba(255,255,255,0.97);
+  border-radius: 28px;
+  width: 100%; max-width: 680px;
+  box-shadow: var(--shadow), 0 0 80px rgba(26,71,160,0.2);
+  overflow: hidden;
+  animation: cardIn 0.6s cubic-bezier(0.22,1,0.36,1) both;
+}
+@keyframes cardIn { from{opacity:0;transform:translateY(40px) scale(0.97)} to{opacity:1;transform:none} }
+.card-header {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 60%, #1A3A7A 100%);
+  padding: 2rem 2.5rem 1.5rem;
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; gap: 1.5rem;
+}
+.card-header::before {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 5px;
+  background: repeating-linear-gradient(90deg, var(--red) 0px, var(--red) 20px, white 20px, white 22px);
+}
+.flag-logo {
+  width: 72px; height: 54px; flex-shrink: 0;
+  border-radius: 6px; overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+  position: relative;
+}
+.flag-stripes { display: flex; flex-direction: column; height: 100%; }
+.stripe { flex: 1; }
+.stripe.red { background: var(--red); }
+.stripe.wh { background: white; }
+.flag-canton {
+  position: absolute; top: 0; left: 0;
+  width: 38%; height: 54%;
+  background: var(--navy);
+  display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: center;
+  gap: 1px; padding: 3px;
+}
+.sm { color: var(--star); font-size: 5px; line-height: 1; }
+.header-text { flex: 1; }
+.header-text h1 {
+  font-family: var(--font-h);
+  font-size: 1.9rem; font-weight: 900;
+  color: white; letter-spacing: -0.5px; line-height: 1;
+}
+.header-text h1 span { color: var(--star); }
+.header-text p { font-size: 0.82rem; color: rgba(255,255,255,0.65); margin-top: 0.35rem; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; }
+.color-logo {
+  flex-shrink: 0; width: 54px; height: 54px; border-radius: 14px;
+  background: linear-gradient(135deg, var(--red) 0%, var(--navy) 50%, var(--blue-light) 100%);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3); position: relative; overflow: hidden;
+}
+.color-logo::before { content: '★'; position: absolute; top: 4px; right: 5px; color: var(--star); font-size: 10px; }
+.color-logo span { font-family: var(--font-h); font-weight: 900; font-size: 0.9rem; color: white; letter-spacing: -0.5px; line-height: 1; text-align: center; }
+.card-body { padding: 2.5rem; }
+#screen-reg { display: block; }
+#screen-quiz { display: none; }
+#screen-result { display: none; }
+.reg-intro { margin-bottom: 2rem; }
+.reg-intro h2 { font-family: var(--font-h); font-size: 1.5rem; font-weight: 800; color: var(--navy); margin-bottom: 0.5rem; }
+.reg-intro p { font-size: 0.95rem; color: var(--gray-600); line-height: 1.6; }
+.info-pills { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem; }
+.info-pill { display: flex; align-items: center; gap: 6px; background: var(--gray-100); border-radius: 100px; padding: 0.3rem 0.9rem; font-size: 0.78rem; color: var(--blue); font-weight: 600; }
+.form-group { margin-bottom: 1.25rem; }
+.form-group label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.5px; }
+.form-control { width: 100%; padding: 0.85rem 1.1rem; background: var(--gray-50); border: 2px solid #E2E8F0; border-radius: 12px; font-family: var(--font-b); font-size: 0.95rem; color: var(--gray-800); transition: all 0.2s; outline: none; }
+.form-control:focus { border-color: var(--blue-light); background: white; box-shadow: 0 0 0 4px rgba(46,99,212,0.1); }
+.form-control::placeholder { color: #CBD5E1; }
+.form-control.error { border-color: var(--wrong); background: #FFF5F5; }
+.btn-start { width: 100%; padding: 1rem; background: linear-gradient(135deg, var(--red) 0%, #8B0000 100%); color: white; border: none; border-radius: 14px; font-family: var(--font-h); font-size: 1.1rem; font-weight: 800; cursor: pointer; transition: all 0.25s; letter-spacing: 0.5px; box-shadow: 0 6px 25px rgba(178,34,52,0.4); display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 1.75rem; }
+.btn-start:hover { transform: translateY(-2px); box-shadow: 0 10px 35px rgba(178,34,52,0.5); }
+.quiz-topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.75rem; flex-wrap: wrap; gap: 0.75rem; }
+.q-counter { font-family: var(--font-h); font-weight: 800; font-size: 0.9rem; color: var(--navy); }
+.q-counter span { color: var(--blue-light); }
+.timer-badge { display: flex; align-items: center; gap: 6px; background: var(--navy); color: white; padding: 0.4rem 1rem; border-radius: 100px; font-family: var(--font-h); font-weight: 700; font-size: 0.85rem; }
+#timer-display { color: var(--star); font-size: 1rem; }
+.progress-wrap { background: #EEF2FF; border-radius: 100px; height: 8px; margin-bottom: 2rem; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 100px; background: linear-gradient(90deg, var(--blue), var(--red)); transition: width 0.5s ease; }
+.question-num { display: inline-block; background: linear-gradient(135deg, var(--navy), var(--blue)); color: white; font-family: var(--font-h); font-weight: 800; font-size: 0.75rem; padding: 0.3rem 0.85rem; border-radius: 100px; letter-spacing: 1px; margin-bottom: 1rem; }
+.question-text { font-family: var(--font-h); font-size: 1.25rem; font-weight: 700; color: var(--navy); line-height: 1.45; margin-bottom: 1.75rem; }
+.question-text code { background: #EEF2FF; color: var(--blue); padding: 2px 8px; border-radius: 6px; font-size: 1.1rem; font-family: 'Courier New', monospace; }
+.options { display: flex; flex-direction: column; gap: 0.75rem; }
+.option-btn { display: flex; align-items: center; gap: 14px; padding: 1rem 1.25rem; border-radius: 14px; border: 2.5px solid #E2E8F0; background: white; cursor: pointer; transition: all 0.2s; font-family: var(--font-b); font-size: 0.95rem; color: var(--gray-800); text-align: left; width: 100%; }
+.option-btn:hover:not(:disabled) { border-color: var(--blue-light); background: var(--gray-100); transform: translateX(4px); }
+.option-btn:disabled { cursor: default; }
+.option-letter { width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%; background: var(--gray-100); display: flex; align-items: center; justify-content: center; font-family: var(--font-h); font-weight: 800; font-size: 0.8rem; color: var(--blue); transition: all 0.2s; }
+.option-btn.correct { border-color: var(--success); background: #F0FDF4; }
+.option-btn.correct .option-letter { background: var(--success); color: white; }
+.option-btn.wrong { border-color: var(--wrong); background: #FFF5F5; }
+.option-btn.wrong .option-letter { background: var(--wrong); color: white; }
+.btn-next { width: 100%; padding: 0.95rem; background: linear-gradient(135deg, var(--blue) 0%, var(--navy) 100%); color: white; border: none; border-radius: 14px; font-family: var(--font-h); font-size: 1rem; font-weight: 800; cursor: pointer; transition: all 0.25s; box-shadow: 0 6px 20px rgba(26,71,160,0.35); display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 1.75rem; opacity: 0; pointer-events: none; }
+.btn-next.visible { opacity: 1; pointer-events: all; animation: slideUp 0.3s ease; }
+@keyframes slideUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none} }
+.btn-next:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(26,71,160,0.45); }
+.question-area.fade-out { animation: fadeOut 0.25s ease forwards; }
+.question-area.fade-in { animation: fadeIn 0.35s ease forwards; }
+@keyframes fadeOut { to{opacity:0;transform:translateX(-20px)} }
+@keyframes fadeIn { from{opacity:0;transform:translateX(20px)} to{opacity:1;transform:none} }
+.result-top { text-align: center; padding: 1rem 0 2rem; }
+.result-emoji { font-size: 4rem; margin-bottom: 1rem; display: block; animation: bounce 1s ease; }
+@keyframes bounce { 0%,100%{transform:translateY(0)} 40%{transform:translateY(-18px)} 70%{transform:translateY(-8px)} }
+.result-score-ring { width: 140px; height: 140px; margin: 0 auto 1.5rem; border-radius: 50%; position: relative; display: flex; align-items: center; justify-content: center; background: conic-gradient(var(--blue) 0deg, var(--red) var(--score-deg, 0deg), #EEF2FF var(--score-deg, 0deg)); box-shadow: 0 8px 30px rgba(26,71,160,0.25); }
+.result-score-ring::before { content: ''; position: absolute; inset: 12px; border-radius: 50%; background: white; }
+.result-score-inner { position: relative; z-index: 1; text-align: center; }
+.result-score-inner strong { display: block; font-family: var(--font-h); font-size: 2.2rem; font-weight: 900; color: var(--navy); line-height: 1; }
+.result-score-inner span { font-size: 0.75rem; color: var(--gray-400); font-weight: 600; }
+.result-top h2 { font-family: var(--font-h); font-size: 1.7rem; font-weight: 900; color: var(--navy); margin-bottom: 0.5rem; }
+.student-name { color: var(--blue-light); }
+.result-grade { display: inline-block; padding: 0.35rem 1.25rem; border-radius: 100px; font-family: var(--font-h); font-weight: 800; font-size: 0.9rem; margin-bottom: 1rem; }
+.result-msg { font-size: 0.95rem; color: var(--gray-600); line-height: 1.7; max-width: 440px; margin: 0 auto 1.5rem; }
+.result-breakdown { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+.breakdown-item { background: var(--gray-50); border: 1.5px solid #EEF2FF; border-radius: 14px; padding: 1rem; text-align: center; }
+.breakdown-item strong { display: block; font-family: var(--font-h); font-size: 1.5rem; font-weight: 900; margin-bottom: 0.25rem; }
+.breakdown-item span { font-size: 0.75rem; color: var(--gray-400); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.correct-count strong { color: var(--success); }
+.wrong-count strong { color: var(--wrong); }
+.score-pct strong { color: var(--blue); }
+.thank-you-box { background: linear-gradient(135deg, var(--navy), var(--blue)); border-radius: 16px; padding: 1.5rem; text-align: center; color: white; margin-top: 1rem; }
+.thank-you-box h3 { font-family: var(--font-h); font-size: 1.1rem; font-weight: 800; margin-bottom: 0.5rem; }
+.thank-you-box p { font-size: 0.875rem; color: rgba(255,255,255,0.7); line-height: 1.6; }
+.email-sent { color: var(--star); font-weight: 700; }
+@media (max-width: 600px) {
+  .card-body { padding: 1.5rem; }
+  .card-header { padding: 1.5rem; gap: 1rem; }
+  .header-text h1 { font-size: 1.5rem; }
+  .question-text { font-size: 1.05rem; }
+  .result-breakdown { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="card">
+  <div class="card-header">
+    <div class="flag-logo">
+      <div class="flag-stripes">
+        <div class="stripe red"></div><div class="stripe wh"></div>
+        <div class="stripe red"></div><div class="stripe wh"></div>
+        <div class="stripe red"></div><div class="stripe wh"></div>
+        <div class="stripe red"></div>
+      </div>
+      <div class="flag-canton">
+        <span class="sm">★</span><span class="sm">★</span><span class="sm">★</span>
+        <span class="sm">★</span><span class="sm">★</span><span class="sm">★</span>
+        <span class="sm">★</span><span class="sm">★</span><span class="sm">★</span>
+      </div>
+    </div>
+    <div class="header-text">
+      <h1>US <span>Tech</span></h1>
+      <p>College Admission Test · Programming</p>
+    </div>
+    <div class="color-logo"><span>US<br>TECH</span></div>
+  </div>
+
+  <div class="card-body">
+
+    <!-- SCREEN 1: REGISTRATION -->
+    <div id="screen-reg">
+      <div class="reg-intro">
+        <h2>Welcome, Future Student! 👋</h2>
+        <p>Fill in your details below to begin the Computer Science admission test. Read each question carefully — there are <strong>no retakes</strong>.</p>
+        <div class="info-pills">
+          <span class="info-pill">📋 15 Questions</span>
+          <span class="info-pill">⏱ 20 min limit</span>
+          <span class="info-pill">🚫 No retakes</span>
+          <span class="info-pill">💻 CS Fundamentals</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="reg-name">Full Name</label>
+        <input type="text" id="reg-name" class="form-control" placeholder="e.g. Alex Johnson">
+      </div>
+      <div class="form-group">
+        <label for="reg-email">Email Address</label>
+        <input type="email" id="reg-email" class="form-control" placeholder="e.g. alex@email.com">
+      </div>
+      <div class="form-group">
+        <label for="reg-phone">Contact Number</label>
+        <input type="tel" id="reg-phone" class="form-control" placeholder="e.g. +1 (555) 000-0000">
+      </div>
+      <button class="btn-start" onclick="startQuiz()">🚀 Begin Admission Test</button>
+    </div>
+
+    <!-- SCREEN 2: QUIZ -->
+    <div id="screen-quiz">
+      <div class="quiz-topbar">
+        <div class="q-counter">Question <span id="q-num">1</span> of <span>15</span></div>
+        <div class="timer-badge">⏱ <span id="timer-display">20:00</span></div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-fill" id="progress-fill" style="width:6.67%"></div>
+      </div>
+      <div class="question-area" id="question-area">
+        <span class="question-num" id="q-label">QUESTION 1</span>
+        <div class="question-text" id="q-text"></div>
+        <div class="options" id="q-options"></div>
+      </div>
+      <button class="btn-next" id="btn-next" onclick="nextQuestion()">Next Question →</button>
+    </div>
+
+    <!-- SCREEN 3: RESULT -->
+    <div id="screen-result">
+      <div class="result-top">
+        <span class="result-emoji" id="result-emoji">🎓</span>
+        <div class="result-score-ring" id="score-ring">
+          <div class="result-score-inner">
+            <strong id="score-display">0/15</strong>
+            <span>Score</span>
+          </div>
+        </div>
+        <div class="result-grade" id="result-grade"></div>
+        <h2>Great effort, <span class="student-name" id="result-name"></span>!</h2>
+        <p class="result-msg" id="result-msg"></p>
+        <div class="result-breakdown">
+          <div class="breakdown-item correct-count"><strong id="bd-correct">0</strong><span>Correct</span></div>
+          <div class="breakdown-item wrong-count"><strong id="bd-wrong">0</strong><span>Incorrect</span></div>
+          <div class="breakdown-item score-pct"><strong id="bd-pct">0%</strong><span>Score</span></div>
+        </div>
+        <div class="thank-you-box">
+          <h3>🎉 Thank You for Taking the Quiz!</h3>
+          <p>We will review your results and get back to you soon.<br>
+          A confirmation has been sent to <span class="email-sent" id="result-email"></span></p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [
+  { q: "What does HTML stand for?", opts: ["Hyper Trainer Marking Language","Hyper Text Markup Language","High Text Machine Language","Hyper Text Markdown Language"], ans: 1 },
+  { q: "Which of the following is a programming language?", opts: ["HTTP","HTML","Python","FTP"], ans: 2 },
+  { q: "What symbol is used for comments in Python?", opts: ["//","<!-- -->","#","**"], ans: 2 },
+  { q: "What is the output of: `2 + 3 * 2`?", opts: ["10","12","8","7"], ans: 2 },
+  { q: "Which data type is used to store text?", opts: ["int","float","string","boolean"], ans: 2 },
+  { q: "What does CPU stand for?", opts: ["Central Processing Unit","Computer Personal Unit","Central Program Utility","Control Processing Unit"], ans: 0 },
+  { q: "Which keyword is used to define a function in Python?", opts: ["function","def","func","define"], ans: 1 },
+  { q: "What is the correct file extension for Python files?", opts: [".pt",".pyt",".py",".python"], ans: 2 },
+  { q: "Which of these is a loop in programming?", opts: ["if","switch","for","case"], ans: 2 },
+  { q: "What does RAM stand for?", opts: ["Random Access Memory","Read Access Memory","Rapid Application Module","Random Application Memory"], ans: 0 },
+  { q: "Which operator is used for comparison?", opts: ["=","==",":=","=>"], ans: 1 },
+  { q: 'What will `len("hello")` return?', opts: ["4","5","6","Error"], ans: 1 },
+  { q: "Which of the following is NOT a programming language?", opts: ["Java","Python","Linux","C++"], ans: 2 },
+  { q: "What is the correct way to start an if statement in Python?", opts: ["if x > 5:","if (x > 5) then","if x > 5 then:","if x > 5"], ans: 0 },
+  { q: "Which symbol is used for multiplication in most programming languages?", opts: ["x","*","#","%"], ans: 1 }
+];
+const LETTERS = ['A','B','C','D'];
+let currentQ = 0, score = 0, answered = false;
+let studentName = '', studentEmail = '';
+let timerInterval = null, secondsLeft = 1200;
+
+function startQuiz() {
+  const name = document.getElementById('reg-name').value.trim();
+  const email = document.getElementById('reg-email').value.trim();
+  const phone = document.getElementById('reg-phone').value.trim();
+  let valid = true;
+  ['reg-name','reg-email','reg-phone'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el.value.trim()) { el.classList.add('error'); valid = false; }
+    else el.classList.remove('error');
+  });
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    document.getElementById('reg-email').classList.add('error'); valid = false;
+  }
+  if (!valid) return;
+  studentName = name; studentEmail = email;
+  document.getElementById('screen-reg').style.display = 'none';
+  document.getElementById('screen-quiz').style.display = 'block';
+  startTimer(); renderQuestion();
+}
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    secondsLeft--;
+    const m = Math.floor(secondsLeft/60).toString().padStart(2,'0');
+    const s = (secondsLeft%60).toString().padStart(2,'0');
+    document.getElementById('timer-display').textContent = m+':'+s;
+    if (secondsLeft <= 60) document.getElementById('timer-display').style.color = '#FF4444';
+    if (secondsLeft <= 0) { clearInterval(timerInterval); showResult(); }
+  }, 1000);
+}
+
+function renderQuestion() {
+  answered = false;
+  const q = QUESTIONS[currentQ];
+  document.getElementById('q-num').textContent = currentQ + 1;
+  document.getElementById('q-label').textContent = 'QUESTION ' + (currentQ + 1);
+  document.getElementById('progress-fill').style.width = (((currentQ+1)/15)*100) + '%';
+  let qText = q.q.replace(/`([^`]+)`/g, '<code>$1</code>');
+  document.getElementById('q-text').innerHTML = qText;
+  const optEl = document.getElementById('q-options');
+  optEl.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = '<span class="option-letter">'+LETTERS[i]+'</span><span>'+opt+'</span>';
+    btn.onclick = () => selectAnswer(i, btn);
+    optEl.appendChild(btn);
+  });
+  const nb = document.getElementById('btn-next');
+  nb.classList.remove('visible');
+  const area = document.getElementById('question-area');
+  area.classList.remove('fade-out');
+  area.classList.add('fade-in');
+  setTimeout(() => area.classList.remove('fade-in'), 400);
+}
+
+function selectAnswer(idx, btn) {
+  if (answered) return;
+  answered = true;
+  const q = QUESTIONS[currentQ];
+  const allBtns = document.querySelectorAll('.option-btn');
+  allBtns.forEach(b => b.disabled = true);
+  if (idx === q.ans) { btn.classList.add('correct'); score++; }
+  else { btn.classList.add('wrong'); allBtns[q.ans].classList.add('correct'); }
+  const nb = document.getElementById('btn-next');
+  nb.textContent = currentQ === 14 ? '🏁 See My Results' : 'Next Question →';
+  nb.classList.add('visible');
+}
+
+function nextQuestion() {
+  currentQ++;
+  if (currentQ >= 15) { clearInterval(timerInterval); showResult(); return; }
+  const area = document.getElementById('question-area');
+  area.classList.add('fade-out');
+  setTimeout(() => { area.classList.remove('fade-out'); renderQuestion(); }, 250);
+}
+
+function showResult() {
+  document.getElementById('screen-quiz').style.display = 'none';
+  document.getElementById('screen-result').style.display = 'block';
+  const pct = Math.round((score/15)*100);
+  const deg = Math.round((score/15)*360);
+  document.getElementById('score-ring').style.setProperty('--score-deg', deg+'deg');
+  document.getElementById('score-display').textContent = score+'/15';
+  document.getElementById('result-name').textContent = studentName.split(' ')[0];
+  document.getElementById('result-email').textContent = studentEmail;
+  document.getElementById('bd-correct').textContent = score;
+  document.getElementById('bd-wrong').textContent = 15 - score;
+  document.getElementById('bd-pct').textContent = pct+'%';
+  let emoji, grade, gradeStyle, msg;
+  if (pct >= 90) {
+    emoji='🏆'; grade='EXCELLENT — A+'; gradeStyle='background:#F0FDF4;color:#10B981;';
+    msg='Outstanding performance! You have a strong foundation in programming concepts. We are excited to review your application.';
+  } else if (pct >= 75) {
+    emoji='🌟'; grade='GREAT — B+'; gradeStyle='background:#EEF4FF;color:#1A47A0;';
+    msg='Great work! You demonstrated solid knowledge of programming fundamentals. Our team will be in touch soon.';
+  } else if (pct >= 60) {
+    emoji='👍'; grade='GOOD — C+'; gradeStyle='background:#FFFBEB;color:#D97706;';
+    msg='Good effort! You show promise in computer science. Our admissions team will review your results carefully.';
+  } else {
+    emoji='📚'; grade='KEEP LEARNING'; gradeStyle='background:#FFF5F5;color:#EF4444;';
+    msg='Thank you for your effort! We encourage you to keep studying. Our team will review all applications and reach out.';
+  }
+  document.getElementById('result-emoji').textContent = emoji;
+  const gradeEl = document.getElementById('result-grade');
+  gradeEl.textContent = grade;
+  gradeEl.style.cssText = gradeStyle + 'padding:0.35rem 1.25rem;border-radius:100px;font-family:Raleway,sans-serif;font-weight:800;font-size:0.9rem;display:inline-block;margin-bottom:1rem;';
+  document.getElementById('result-msg').textContent = msg;
+}
+</script>
+</body>
+</html>
